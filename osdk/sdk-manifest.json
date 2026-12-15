@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-uk-gov-legislation-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiUkGovLegislation",
+  "ontologySha256": "23ac63543931662befb33d49bbc602cabdd041a544a58f1102f1fff6542e40cb",
+  "ontologyMetadataSha256": "c014743ead9ca06605a7137be9619629e1bff4b3a1095d77b63209becb24c097",
+  "sdkTreeSha256": "ff37956f9ed34afe6129f886f3f6c9285bed30d8cf80b01648d834cc5502083e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "20f78a1c76d03a24f8d4b8e3859fab86628c4236f1e32dcdbe57ef684910feb2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5ab8273092b544ff5b05a58a317e421a57f91b332a7daf2211797950fdd519da"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9df1494c6e12fa5c301a29377e3dad17dc4eeedc0e8e76abcff84d408bbbe587"
+    },
+    {
+      "path": "sdk/ontology/actions/extractAmendmentEdges.ts",
+      "sha256": "d92ae5ef367f0d5fc24e9cffcd36c5bf5c8bddb79530de1b6202d5ead72bf9bc"
+    },
+    {
+      "path": "sdk/ontology/actions/extractCitationEdges.ts",
+      "sha256": "4ba6a49f261cb00d76df8164e2f2aa1ef6efc9d373cc6931f507b4c9c1bb2b9b"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestActXml.ts",
+      "sha256": "95faa34e869b66614af9fa7ec13d0813da2dbe56003b0363f5ce0c9c8a7976a2"
+    },
+    {
+      "path": "sdk/ontology/actions/rebuildYearlyIndex.ts",
+      "sha256": "83018d1866c551e28874371b27692604d6dcea61d6faddfe6d01218ab15e5dcc"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySourceCatalog.ts",
+      "sha256": "f6c3956850e33c49dadccef97610f1ee2fb94d0dd90d54ec859c3020a92f7700"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d08ef9938e15f1f16fca191255996cc01089e6fc43c3e87ae983986646c5c0f1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8122826aef3c9d27c513b82e421f1bd4d36c81d5717c3d1fe72b8c182987723c"
+    },
+    {
+      "path": "sdk/ontology/objects/AmendmentRelation.ts",
+      "sha256": "567980481f76ae698fd58c3c08233f60923dd9d0d9483797a93e0225ca2a31fa"
+    },
+    {
+      "path": "sdk/ontology/objects/CitationRelation.ts",
+      "sha256": "a2fced9afdb42cc32ebb986507446d9ebe0b592c256ea9d305999c993dc3c6fc"
+    },
+    {
+      "path": "sdk/ontology/objects/IndexEntry.ts",
+      "sha256": "cad5634b2f3f2caa1b96ac36b1167ca7c72a299fe83361e20afa60d4a3cbe3f7"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceCatalogEntry.ts",
+      "sha256": "f2ac58fce5e3b2e953602aebff6837b1465de5e5654b1715d54f2ce17f89f1d0"
+    },
+    {
+      "path": "sdk/ontology/objects/StatuteAct.ts",
+      "sha256": "1cd2bd0045399d562eeebc319ea81be395830aa23363df63f3396046b2c1496d"
+    },
+    {
+      "path": "sdk/ontology/objects/YearlyFeed.ts",
+      "sha256": "499f18126e7241d721b719d1781bff3f59c82da6fc8dad0907b75509b203de22"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
