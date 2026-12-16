@@ -17,11 +17,23 @@ export namespace rebuildYearlyIndex {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    displayOrder: {
+      displayName: 'DisplayOrder';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,20 +59,32 @@ export namespace rebuildYearlyIndex {
       nullable: false;
       type: 'string';
     };
-    indexType: {
-      displayName: 'IndexType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    relationCount: {
-      displayName: 'RelationCount';
+    indexedAt: {
+      displayName: 'IndexedAt';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'timestamp';
     };
-    title: {
-      displayName: 'Title';
+    isIndexed: {
+      displayName: 'IsIndexed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    searchKeywords: {
+      displayName: 'SearchKeywords';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,21 +101,19 @@ export namespace rebuildYearlyIndex {
       nullable: false;
       type: 'string';
     };
-    year: {
-      displayName: 'Year';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects.
+   * Regenerate IndexEntry records for a given session year from the current StatuteAct population.
    */
   export interface Params {
     readonly actId: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly displayOrder: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,23 +123,25 @@ export namespace rebuildYearlyIndex {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly indexType: ActionParam.PrimitiveType<'string'>;
+    readonly indexedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly relationCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isIndexed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly searchKeywords: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly year?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects.
+     * Regenerate IndexEntry records for a given session year from the current StatuteAct population.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rebuildYearlyIndex.Params,
@@ -132,29 +156,32 @@ export namespace rebuildYearlyIndex {
 }
 
 /**
- * Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects.
+ * Regenerate IndexEntry records for a given session year from the current StatuteAct population.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} displayOrder
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} indexType
- * @param {ActionParam.PrimitiveType<"integer">} [relationCount]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"timestamp">} [indexedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isIndexed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} searchKeywords
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [year]
  */
 export interface rebuildYearlyIndex extends ActionDefinition<rebuildYearlyIndex.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rebuildYearlyIndex';
-    description: 'Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects.';
+    description: 'Regenerate IndexEntry records for a given session year from the current StatuteAct population.';
     displayName: 'Rebuild Yearly Index';
     modifiedEntities: {
       IndexEntry: {

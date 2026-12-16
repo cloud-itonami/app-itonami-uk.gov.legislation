@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-uk-gov-legislation-v1",
   "ontologyApiName": "cloudItonamiAppItonamiUkGovLegislation",
-  "ontologySha256": "23ac63543931662befb33d49bbc602cabdd041a544a58f1102f1fff6542e40cb",
-  "ontologyMetadataSha256": "c014743ead9ca06605a7137be9619629e1bff4b3a1095d77b63209becb24c097",
-  "sdkTreeSha256": "ff37956f9ed34afe6129f886f3f6c9285bed30d8cf80b01648d834cc5502083e",
-  "fileCount": 19,
+  "ontologySha256": "be55882caca52c7f9637e24eac412dd08e2a1509f3571be9dd768b1a9a77dce9",
+  "ontologyMetadataSha256": "93eb7a86b902da98239e5122adb296445474968fd6e6f163b2687508aaa16f7f",
+  "sdkTreeSha256": "a90523d1068d30c2cdb450583934abbd0fdf6afa5980f25f21feb99325e053d3",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5ab8273092b544ff5b05a58a317e421a57f91b332a7daf2211797950fdd519da"
+      "sha256": "c5274347e7ce985ce114e08ea7b453efdd3b3b035fb9854f29538bc8c53fe36f"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/extractAmendmentEdges.ts",
-      "sha256": "d92ae5ef367f0d5fc24e9cffcd36c5bf5c8bddb79530de1b6202d5ead72bf9bc"
+      "sha256": "8b69bac7933630f6ef5e5f8e9afcfed58ceb77c75c49a3cf8df25ea24b079a30"
     },
     {
       "path": "sdk/ontology/actions/extractCitationEdges.ts",
-      "sha256": "4ba6a49f261cb00d76df8164e2f2aa1ef6efc9d373cc6931f507b4c9c1bb2b9b"
+      "sha256": "a601be9e008d75a6d6b20a453e80dd905523daa46ef7fb33a1c7d21d0b7ad567"
     },
     {
       "path": "sdk/ontology/actions/ingestActXml.ts",
-      "sha256": "95faa34e869b66614af9fa7ec13d0813da2dbe56003b0363f5ce0c9c8a7976a2"
+      "sha256": "912971fed21d7a2280d278d77565d18b323bccbc817ad8f04c963a6860e9b41c"
     },
     {
       "path": "sdk/ontology/actions/rebuildYearlyIndex.ts",
-      "sha256": "83018d1866c551e28874371b27692604d6dcea61d6faddfe6d01218ab15e5dcc"
+      "sha256": "ef8cfc824e88d8561b4dff22a8353b9991d292f52a67c9982451e97bc2f2f4b6"
     },
     {
       "path": "sdk/ontology/actions/verifySourceCatalog.ts",
-      "sha256": "f6c3956850e33c49dadccef97610f1ee2fb94d0dd90d54ec859c3020a92f7700"
+      "sha256": "8d77a5e75caeb38a61e9b8174bc0ba9703ac7d57ce8d526b06c2b52bd3ec430d"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d08ef9938e15f1f16fca191255996cc01089e6fc43c3e87ae983986646c5c0f1"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "8122826aef3c9d27c513b82e421f1bd4d36c81d5717c3d1fe72b8c182987723c"
+      "sha256": "8f3d85b19726a550e1080706d83515b744795a6f5b9977959d033bb062c38164"
     },
     {
       "path": "sdk/ontology/objects/AmendmentRelation.ts",
-      "sha256": "567980481f76ae698fd58c3c08233f60923dd9d0d9483797a93e0225ca2a31fa"
+      "sha256": "932b102048940651b4ff3552016fd7769f3bae99f53f98cf86a1976aae5a5fb2"
     },
     {
       "path": "sdk/ontology/objects/CitationRelation.ts",
-      "sha256": "a2fced9afdb42cc32ebb986507446d9ebe0b592c256ea9d305999c993dc3c6fc"
+      "sha256": "baeeee39be6ca72d9039a9c00ff77777196c2158f82c75388afcfc7343b3d369"
     },
     {
       "path": "sdk/ontology/objects/IndexEntry.ts",
-      "sha256": "cad5634b2f3f2caa1b96ac36b1167ca7c72a299fe83361e20afa60d4a3cbe3f7"
+      "sha256": "6b4aef33bc7dbdcd95c43d69dc8f8dc0a08b839d1fe9dc5e79cdc1769af48a85"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "013d46280b6f3e22d0ccd303979b75f92034a7d723dee3ee8fd69646277e6e86"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ba8a2f3c2ed6b80594d1099002641a3e33f782242b5d510106c415f6e9a82aa3"
     },
     {
       "path": "sdk/ontology/objects/SourceCatalogEntry.ts",
-      "sha256": "f2ac58fce5e3b2e953602aebff6837b1465de5e5654b1715d54f2ce17f89f1d0"
+      "sha256": "a7714adcde29bef0c1db74bb04c340c25cc8d293bad1ef7d41574984acc42c64"
     },
     {
       "path": "sdk/ontology/objects/StatuteAct.ts",
-      "sha256": "1cd2bd0045399d562eeebc319ea81be395830aa23363df63f3396046b2c1496d"
+      "sha256": "4cc85a276fb51b311a9c92ef910bdac52949d9cfdfbe727c9a803a4eb2f48b27"
     },
     {
       "path": "sdk/ontology/objects/YearlyFeed.ts",
-      "sha256": "499f18126e7241d721b719d1781bff3f59c82da6fc8dad0907b75509b203de22"
+      "sha256": "3dba112b9a0b5121749b1a9ab12a1541faca504f1b7d8daef77835b37ab28181"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AmendmentRelation,
   CitationRelation,
+  RepositoryAnchor,
   IndexEntry,
+  SekaiShushuDomain,
   SourceCatalogEntry,
   StatuteAct,
   YearlyFeed,

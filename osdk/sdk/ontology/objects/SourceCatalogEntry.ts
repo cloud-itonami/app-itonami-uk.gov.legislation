@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteAct } from './StatuteAct.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +16,43 @@ import type {
 
 export namespace SourceCatalogEntry {
   export type PropertyKeys =
+    | 'byteSize'
+    | 'canonicalTargetId'
+    | 'catalogedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'filePath'
-    | 'fileType'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sha256'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly catalogedAct: StatuteAct.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ByteSize'
+     */
+    readonly byteSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogedAt'
+     */
+    readonly catalogedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +86,27 @@ export namespace SourceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'FileType'
-     */
-    readonly fileType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     strictProps: SourceCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceCatalogEntry';
-    description: 'A record in the source catalog mapping each file to its SHA-256 checksum for integrity verification.';
+    description: 'A catalog record tracking the SHA-256 digest and storage location of each raw source file.';
     displayName: 'Source Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +164,34 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      catalogedAct: $ObjectMetadata.Link<StatuteAct, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ByteSize'
+       */
+      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogedAt'
+       */
+      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +225,27 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FileType'
-       */
-      fileType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      sha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

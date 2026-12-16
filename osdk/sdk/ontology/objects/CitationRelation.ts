@@ -17,24 +17,39 @@ import type {
 
 export namespace CitationRelation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'citationContext'
     | 'citationUri'
     | 'citedActId'
     | 'citingActId'
-    | 'contextType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sectionRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly citedActs: StatuteAct.ObjectSet;
     readonly citingAct: $SingleLinkAccessor<StatuteAct>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CitationContext'
+     */
+    readonly citationContext: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +68,6 @@ export namespace CitationRelation {
      *   display name: 'CitingActId'
      */
     readonly citingActId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContextType'
-     */
-    readonly contextType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,15 @@ export namespace CitationRelation {
     /**
      *   property status: active
      *
-     *   display name: 'SectionRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sectionRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +152,8 @@ export interface CitationRelation extends $ObjectTypeDefinition {
     strictProps: CitationRelation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CitationRelation';
-    description: 'A directed relationship where one Act cites another, excluding amendment citations.';
-    displayName: 'Citation Edge';
+    description: 'A directed edge indicating that one Act cites or references another, excluding amendment citations.';
+    displayName: 'Citation Relation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +161,31 @@ export interface CitationRelation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      citedActs: $ObjectMetadata.Link<StatuteAct, true>;
       citingAct: $ObjectMetadata.Link<StatuteAct, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CitationContext'
+       */
+      citationContext: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +204,6 @@ export interface CitationRelation extends $ObjectTypeDefinition {
        *   display name: 'CitingActId'
        */
       citingActId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContextType'
-       */
-      contextType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +237,15 @@ export interface CitationRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SectionRef'
+       *   display name: 'OntologyVerificationState'
        */
-      sectionRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -23,10 +23,16 @@ export namespace extractAmendmentEdges {
       nullable: false;
       type: 'string';
     };
-    amendmentType: {
-      displayName: 'AmendmentType';
+    amendmentSection: {
+      displayName: 'AmendmentSection';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +71,23 @@ export namespace extractAmendmentEdges {
       nullable: false;
       type: 'string';
     };
-    isConsequential: {
-      displayName: 'IsConsequential';
+    isTextual: {
+      displayName: 'IsTextual';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace extractAmendmentEdges {
   };
 
   /**
-   * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found.
+   * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found.
    */
   export interface Params {
     readonly amendedActId: ActionParam.PrimitiveType<'string'>;
 
     readonly amendingActId: ActionParam.PrimitiveType<'string'>;
 
-    readonly amendmentType: ActionParam.PrimitiveType<'string'>;
+    readonly amendmentSection: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +127,11 @@ export namespace extractAmendmentEdges {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConsequential?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isTextual?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace extractAmendmentEdges {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found.
+     * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractAmendmentEdges.Params,
@@ -132,7 +156,7 @@ export namespace extractAmendmentEdges {
 }
 
 /**
- * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found.
+ * Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,21 +164,24 @@ export namespace extractAmendmentEdges {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} amendedActId
  * @param {ActionParam.PrimitiveType<"string">} amendingActId
- * @param {ActionParam.PrimitiveType<"string">} amendmentType
+ * @param {ActionParam.PrimitiveType<"string">} amendmentSection
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} [footnoteRef]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConsequential]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTextual]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface extractAmendmentEdges extends ActionDefinition<extractAmendmentEdges.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractAmendmentEdges';
-    description: "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found.";
+    description: "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found.";
     displayName: 'Extract Amendment Edges';
     modifiedEntities: {
       AmendmentRelation: {

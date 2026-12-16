@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestActXml {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actNumber: {
-      displayName: 'ActNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    byteSize: {
-      displayName: 'ByteSize';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    chapterNumber: {
+      displayName: 'ChapterNumber';
+      multiplicity: false;
+      nullable: false;
       type: 'integer';
     };
     createdAt: {
@@ -53,8 +53,26 @@ export namespace ingestActXml {
       nullable: false;
       type: 'string';
     };
-    sha256: {
-      displayName: 'Sha256';
+    longTitle: {
+      displayName: 'LongTitle';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -77,11 +95,11 @@ export namespace ingestActXml {
       nullable: false;
       type: 'string';
     };
-    xmlPath: {
-      displayName: 'XmlPath';
+    xmlByteSize: {
+      displayName: 'XmlByteSize';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'integer';
     };
     year: {
       displayName: 'Year';
@@ -92,12 +110,12 @@ export namespace ingestActXml {
   };
 
   /**
-   * Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum.
+   * Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata.
    */
   export interface Params {
-    readonly actNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly byteSize?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly chapterNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +127,13 @@ export namespace ingestActXml {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sha256?: ActionParam.PrimitiveType<'string'> | null;
+    readonly longTitle?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly shortTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace ingestActXml {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly xmlPath?: ActionParam.PrimitiveType<'string'> | null;
+    readonly xmlByteSize?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly year: ActionParam.PrimitiveType<'integer'>;
   }
@@ -125,7 +149,7 @@ export namespace ingestActXml {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum.
+     * Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestActXml.Params,
@@ -140,30 +164,33 @@ export namespace ingestActXml {
 }
 
 /**
- * Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum.
+ * Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} actNumber
- * @param {ActionParam.PrimitiveType<"integer">} [byteSize]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} chapterNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [sha256]
+ * @param {ActionParam.PrimitiveType<"string">} [longTitle]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sha256Digest]
  * @param {ActionParam.PrimitiveType<"string">} shortTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [xmlPath]
+ * @param {ActionParam.PrimitiveType<"integer">} [xmlByteSize]
  * @param {ActionParam.PrimitiveType<"integer">} year
  */
 export interface ingestActXml extends ActionDefinition<ingestActXml.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestActXml';
-    description: 'Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum.';
+    description: 'Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata.';
     displayName: 'Ingest Act XML';
     modifiedEntities: {
       StatuteAct: {
