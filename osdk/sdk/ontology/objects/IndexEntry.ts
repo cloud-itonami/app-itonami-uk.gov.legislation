@@ -18,20 +18,23 @@ import type {
 export namespace IndexEntry {
   export type PropertyKeys =
     | 'actId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'displayOrder'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'indexType'
-    | 'relationCount'
-    | 'title'
+    | 'indexedAt'
+    | 'isIndexed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'searchKeywords'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'year';
+    | 'validationDigest';
 
   export interface Links {
-    readonly indexedAct: StatuteAct.ObjectSet;
+    readonly indexedActs: StatuteAct.ObjectSet;
   }
 
   export interface Props {
@@ -44,9 +47,21 @@ export namespace IndexEntry {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayOrder'
+     */
+    readonly displayOrder: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +89,33 @@ export namespace IndexEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IndexType'
+     *   display name: 'IndexedAt'
      */
-    readonly indexType: $PropType['string'] | undefined;
+    readonly indexedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelationCount'
+     *   display name: 'IsIndexed'
      */
-    readonly relationCount: $PropType['integer'] | undefined;
+    readonly isIndexed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SearchKeywords'
+     */
+    readonly searchKeywords: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace IndexEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Year'
-     */
-    readonly year: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface IndexEntry extends $ObjectTypeDefinition {
     strictProps: IndexEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IndexEntry';
-    description: 'An entry in the laws.edn or relations.edn index providing navigational metadata for consumer-facing queries.';
+    description: 'A consumer-facing index record linking an Act to its key metadata for navigation and discovery.';
     displayName: 'Index Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface IndexEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      indexedAct: $ObjectMetadata.Link<StatuteAct, true>;
+      indexedActs: $ObjectMetadata.Link<StatuteAct, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,21 @@ export interface IndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayOrder'
+       */
+      displayOrder: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +230,33 @@ export interface IndexEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IndexType'
+       *   display name: 'IndexedAt'
        */
-      indexType: $PropertyDef<'string', 'nullable', 'single'>;
+      indexedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelationCount'
+       *   display name: 'IsIndexed'
        */
-      relationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isIndexed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'OntologyVerificationState'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SearchKeywords'
+       */
+      searchKeywords: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface IndexEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Year'
-       */
-      year: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.IndexEntry';
     status: 'ACTIVE';

@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace extractCitationEdges {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    citationContext: {
+      displayName: 'CitationContext';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     citationUri: {
       displayName: 'CitationUri';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     citedActId: {
@@ -27,12 +39,6 @@ export namespace extractCitationEdges {
       displayName: 'CitingActId';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    contextType: {
-      displayName: 'ContextType';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,8 +71,14 @@ export namespace extractCitationEdges {
       nullable: false;
       type: 'string';
     };
-    sectionRef: {
-      displayName: 'SectionRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,16 +98,18 @@ export namespace extractCitationEdges {
   };
 
   /**
-   * Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found.
+   * Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments.
    */
   export interface Params {
-    readonly citationUri: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly citationContext: ActionParam.PrimitiveType<'string'>;
+
+    readonly citationUri?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly citedActId: ActionParam.PrimitiveType<'string'>;
 
     readonly citingActId: ActionParam.PrimitiveType<'string'>;
-
-    readonly contextType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +121,9 @@ export namespace extractCitationEdges {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sectionRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace extractCitationEdges {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found.
+     * Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractCitationEdges.Params,
@@ -132,29 +148,31 @@ export namespace extractCitationEdges {
 }
 
 /**
- * Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found.
+ * Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} citationUri
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} citationContext
+ * @param {ActionParam.PrimitiveType<"string">} [citationUri]
  * @param {ActionParam.PrimitiveType<"string">} citedActId
  * @param {ActionParam.PrimitiveType<"string">} citingActId
- * @param {ActionParam.PrimitiveType<"string">} [contextType]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [sectionRef]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface extractCitationEdges extends ActionDefinition<extractCitationEdges.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractCitationEdges';
-    description: "Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found.";
+    description: "Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments.";
     displayName: 'Extract Citation Edges';
     modifiedEntities: {
       CitationRelation: {

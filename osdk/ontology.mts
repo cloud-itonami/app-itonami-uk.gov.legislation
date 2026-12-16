@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-uk.gov.legislation under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objStatuteAct = defineObject({
   apiName: "StatuteAct",
-  displayName: "Public General Act",
-  pluralDisplayName: "Public General Acts",
-  description: "A single UK Public General Act (ukpga) identified by year and number, containing the full CLML text with amendments reflected.",
+  displayName: "Statute Act",
+  pluralDisplayName: "Statute Acts",
+  description: "A single UK Public General Act (ukpga) with its full CLML text, year, and chapter number.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     year: int(),
-    actNumber: int(),
+    chapterNumber: int(),
     shortTitle: str(),
-    xmlPath: str(),
-    byteSize: int(),
-    sha256: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    longTitle: str(),
+    xmlByteSize: int(),
+    sha256Digest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,9 +154,9 @@ export const objStatuteAct = defineObject({
 
 export const objAmendmentRelation = defineObject({
   apiName: "AmendmentRelation",
-  displayName: "Amendment Edge",
-  pluralDisplayName: "Amendment Edges",
-  description: "A directed relationship where one Act amends another, derived from Commentary Type=F footnotes in CLML.",
+  displayName: "Amendment Relation",
+  pluralDisplayName: "Amendment Relations",
+  description: "A directed edge indicating that one Act textually amends another, derived from Commentary Type=F footnotes in CLML.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,13 +164,16 @@ export const objAmendmentRelation = defineObject({
     entityId: str(),
     amendingActId: str(),
     amendedActId: str(),
-    amendmentType: str(),
+    amendmentSection: str(),
     footnoteRef: str(),
-    isConsequential: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isTextual: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,9 +181,9 @@ export const objAmendmentRelation = defineObject({
 
 export const objCitationRelation = defineObject({
   apiName: "CitationRelation",
-  displayName: "Citation Edge",
-  pluralDisplayName: "Citation Edges",
-  description: "A directed relationship where one Act cites another, excluding amendment citations.",
+  displayName: "Citation Relation",
+  pluralDisplayName: "Citation Relations",
+  description: "A directed edge indicating that one Act cites or references another, excluding amendment citations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,38 +191,15 @@ export const objCitationRelation = defineObject({
     entityId: str(),
     citingActId: str(),
     citedActId: str(),
+    citationContext: str(),
     citationUri: str(),
-    sectionRef: str(),
-    contextType: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objYearlyFeed = defineObject({
-  apiName: "YearlyFeed",
-  displayName: "Annual Feed",
-  pluralDisplayName: "Annual Feeds",
-  description: "An Atom feed containing metadata for all Public General Acts enacted in a given year.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    year: int(),
-    actCount: int(),
-    xmlPath: str(),
-    sha256: str(),
-    isComplete: bool(),
-    lastFetched: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +209,51 @@ export const objSourceCatalogEntry = defineObject({
   apiName: "SourceCatalogEntry",
   displayName: "Source Catalog Entry",
   pluralDisplayName: "Source Catalog Entrys",
-  description: "A record in the source catalog mapping each file to its SHA-256 checksum for integrity verification.",
+  description: "A catalog record tracking the SHA-256 digest and storage location of each raw source file.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     filePath: str(),
-    sha256: str(),
-    fileType: str(),
+    sha256Digest: str(),
     storageBackend: str(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    byteSize: int(),
+    catalogedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objYearlyFeed = defineObject({
+  apiName: "YearlyFeed",
+  displayName: "Yearly Feed",
+  pluralDisplayName: "Yearly Feeds",
+  description: "An Atom feed entry representing all Acts published in a given parliamentary session year.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    year: int(),
+    actCount: int(),
+    feedUrl: str(),
+    lastFetchedAt: ts(),
+    fetchSucceeded: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,21 +263,24 @@ export const objIndexEntry = defineObject({
   apiName: "IndexEntry",
   displayName: "Index Entry",
   pluralDisplayName: "Index Entrys",
-  description: "An entry in the laws.edn or relations.edn index providing navigational metadata for consumer-facing queries.",
+  description: "A consumer-facing index record linking an Act to its key metadata for navigation and discovery.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actId: str(),
-    indexType: str(),
-    title: str(),
-    year: int(),
-    relationCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    displayOrder: int(),
+    searchKeywords: str(),
+    isIndexed: bool(),
+    indexedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,6 +303,29 @@ export const linkAmendsAct = defineLink({
       apiName: "amendingAct",
       displayName: "amendingAct",
       pluralDisplayName: "amendingAct",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAmendsTarget = defineLink({
+  apiName: "amendsTarget",
+  one: {
+    object: objAmendmentRelation,
+    metadata: {
+      apiName: "amendedActs",
+      displayName: "amendedActs",
+      pluralDisplayName: "amendedActs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStatuteAct,
+    metadata: {
+      apiName: "amendmentRelation",
+      displayName: "amendmentRelation",
+      pluralDisplayName: "amendmentRelation",
       visibility: "NORMAL",
     },
   },
@@ -272,46 +355,23 @@ export const linkCitesAct = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContainsAct = defineLink({
-  apiName: "containsAct",
+export const linkCitedByAct = defineLink({
+  apiName: "citedByAct",
   one: {
-    object: objYearlyFeed,
+    object: objCitationRelation,
     metadata: {
-      apiName: "acts",
-      displayName: "acts",
-      pluralDisplayName: "acts",
+      apiName: "citedActs",
+      displayName: "citedActs",
+      pluralDisplayName: "citedActs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objStatuteAct,
     metadata: {
-      apiName: "feed",
-      displayName: "feed",
-      pluralDisplayName: "feed",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCatalogsFile = defineLink({
-  apiName: "catalogsFile",
-  one: {
-    object: objSourceCatalogEntry,
-    metadata: {
-      apiName: "catalogedAct",
-      displayName: "catalogedAct",
-      pluralDisplayName: "catalogedAct",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objStatuteAct,
-    metadata: {
-      apiName: "catalogEntries",
-      displayName: "catalogEntries",
-      pluralDisplayName: "catalogEntries",
+      apiName: "citationRelation",
+      displayName: "citationRelation",
+      pluralDisplayName: "citationRelation",
       visibility: "NORMAL",
     },
   },
@@ -323,34 +383,80 @@ export const linkIndexesAct = defineLink({
   one: {
     object: objIndexEntry,
     metadata: {
-      apiName: "indexedAct",
-      displayName: "indexedAct",
-      pluralDisplayName: "indexedAct",
+      apiName: "indexedActs",
+      displayName: "indexedActs",
+      pluralDisplayName: "indexedActs",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objStatuteAct,
     metadata: {
-      apiName: "indexEntries",
-      displayName: "indexEntries",
-      pluralDisplayName: "indexEntries",
+      apiName: "indexEntry",
+      displayName: "indexEntry",
+      pluralDisplayName: "indexEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "ukLegislationActsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "ukLegislationActsGovernedRecords",
+      displayName: "ukLegislationActsGovernedRecords",
+      pluralDisplayName: "ukLegislationActsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStatuteAct,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "ukLegislationActsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "ukLegislationActsDomainItems",
+      displayName: "ukLegislationActsDomainItems",
+      pluralDisplayName: "ukLegislationActsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStatuteAct,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestActXml = defineCreateObjectAction({
   objectType: objStatuteAct,
   apiName: "ingest-act-xml",
   displayName: "Ingest Act XML",
-  description: "Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum.",
+  description: "Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     year: reqInt(),
-    actNumber: reqInt(),
+    chapterNumber: reqInt(),
     shortTitle: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -364,13 +470,13 @@ export const actionExtractAmendmentEdges = defineCreateObjectAction({
   objectType: objAmendmentRelation,
   apiName: "extract-amendment-edges",
   displayName: "Extract Amendment Edges",
-  description: "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found.",
+  description: "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     amendingActId: reqStr(),
     amendedActId: reqStr(),
-    amendmentType: reqStr(),
+    amendmentSection: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,13 +489,13 @@ export const actionExtractCitationEdges = defineCreateObjectAction({
   objectType: objCitationRelation,
   apiName: "extract-citation-edges",
   displayName: "Extract Citation Edges",
-  description: "Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found.",
+  description: "Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     citingActId: reqStr(),
     citedActId: reqStr(),
-    citationUri: reqStr(),
+    citationContext: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,13 +508,13 @@ export const actionVerifySourceCatalog = defineCreateObjectAction({
   objectType: objSourceCatalogEntry,
   apiName: "verify-source-catalog",
   displayName: "Verify Source Catalog",
-  description: "Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches.",
+  description: "Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     filePath: reqStr(),
-    sha256: reqStr(),
-    fileType: reqStr(),
+    sha256Digest: reqStr(),
+    storageBackend: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +527,13 @@ export const actionRebuildYearlyIndex = defineCreateObjectAction({
   objectType: objIndexEntry,
   apiName: "rebuild-yearly-index",
   displayName: "Rebuild Yearly Index",
-  description: "Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects.",
+  description: "Regenerate IndexEntry records for a given session year from the current StatuteAct population.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actId: reqStr(),
-    indexType: reqStr(),
-    title: reqStr(),
+    displayOrder: reqInt(),
+    searchKeywords: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

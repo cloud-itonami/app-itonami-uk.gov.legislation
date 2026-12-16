@@ -19,18 +19,22 @@ export namespace AmendmentRelation {
   export type PropertyKeys =
     | 'amendedActId'
     | 'amendingActId'
-    | 'amendmentType'
+    | 'amendmentSection'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'footnoteRef'
     | 'governanceStatus'
-    | 'isConsequential'
+    | 'isTextual'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly amendedActs: StatuteAct.ObjectSet;
     readonly amendingAct: $SingleLinkAccessor<StatuteAct>;
   }
 
@@ -50,9 +54,15 @@ export namespace AmendmentRelation {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentType'
+     *   display name: 'AmendmentSection'
      */
-    readonly amendmentType: $PropType['string'] | undefined;
+    readonly amendmentSection: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +102,21 @@ export namespace AmendmentRelation {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsequential'
+     *   display name: 'IsTextual'
      */
-    readonly isConsequential: $PropType['boolean'] | undefined;
+    readonly isTextual: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +159,8 @@ export interface AmendmentRelation extends $ObjectTypeDefinition {
     strictProps: AmendmentRelation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AmendmentRelation';
-    description: 'A directed relationship where one Act amends another, derived from Commentary Type=F footnotes in CLML.';
-    displayName: 'Amendment Edge';
+    description: 'A directed edge indicating that one Act textually amends another, derived from Commentary Type=F footnotes in CLML.';
+    displayName: 'Amendment Relation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,12 +168,13 @@ export interface AmendmentRelation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      amendedActs: $ObjectMetadata.Link<StatuteAct, true>;
       amendingAct: $ObjectMetadata.Link<StatuteAct, false>;
     };
     pluralDisplayName: '';
@@ -173,9 +196,15 @@ export interface AmendmentRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentType'
+       *   display name: 'AmendmentSection'
        */
-      amendmentType: $PropertyDef<'string', 'nullable', 'single'>;
+      amendmentSection: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +244,21 @@ export interface AmendmentRelation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsequential'
+       *   display name: 'IsTextual'
        */
-      isConsequential: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isTextual: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

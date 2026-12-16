@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteAct } from './StatuteAct.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +17,22 @@ import type {
 export namespace YearlyFeed {
   export type PropertyKeys =
     | 'actCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'feedUrl'
+    | 'fetchSucceeded'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'lastFetched'
-    | 'sha256'
+    | 'lastFetchedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'xmlPath'
     | 'year';
 
-  export interface Links {
-    readonly acts: StatuteAct.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
@@ -42,6 +41,12 @@ export namespace YearlyFeed {
      *   display name: 'ActCount'
      */
     readonly actCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +74,39 @@ export namespace YearlyFeed {
     /**
      *   property status: active
      *
+     *   display name: 'FeedUrl'
+     */
+    readonly feedUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FetchSucceeded'
+     */
+    readonly fetchSucceeded: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'LastFetchedAt'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly lastFetchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastFetched'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastFetched: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,12 +119,6 @@ export namespace YearlyFeed {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'XmlPath'
-     */
-    readonly xmlPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +155,8 @@ export interface YearlyFeed extends $ObjectTypeDefinition {
     strictProps: YearlyFeed.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YearlyFeed';
-    description: 'An Atom feed containing metadata for all Public General Acts enacted in a given year.';
-    displayName: 'Annual Feed';
+    description: 'An Atom feed entry representing all Acts published in a given parliamentary session year.';
+    displayName: 'Yearly Feed';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,14 +164,12 @@ export interface YearlyFeed extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      acts: $ObjectMetadata.Link<StatuteAct, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -171,6 +180,12 @@ export interface YearlyFeed extends $ObjectTypeDefinition {
        *   display name: 'ActCount'
        */
       actCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,27 +213,39 @@ export interface YearlyFeed extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FeedUrl'
+       */
+      feedUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FetchSucceeded'
+       */
+      fetchSucceeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'LastFetchedAt'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastFetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastFetched'
+       *   display name: 'OntologyVerificationState'
        */
-      lastFetched: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      sha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,12 +258,6 @@ export interface YearlyFeed extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'XmlPath'
-       */
-      xmlPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

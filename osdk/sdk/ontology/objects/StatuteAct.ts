@@ -3,9 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AmendmentRelation } from './AmendmentRelation.js';
 import type { CitationRelation } from './CitationRelation.js';
-import type { YearlyFeed } from './YearlyFeed.js';
-import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
 import type { IndexEntry } from './IndexEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,41 +21,46 @@ import type {
 
 export namespace StatuteAct {
   export type PropertyKeys =
-    | 'actNumber'
-    | 'byteSize'
+    | 'canonicalTargetId'
+    | 'chapterNumber'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'sha256'
+    | 'longTitle'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'shortTitle'
     | 'updatedAt'
     | 'validationDigest'
-    | 'xmlPath'
+    | 'xmlByteSize'
     | 'year';
 
   export interface Links {
+    readonly amendmentRelation: $SingleLinkAccessor<AmendmentRelation>;
     readonly amendmentRelations: AmendmentRelation.ObjectSet;
-    readonly catalogEntries: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly citationRelation: $SingleLinkAccessor<CitationRelation>;
     readonly citationRelations: CitationRelation.ObjectSet;
-    readonly feed: $SingleLinkAccessor<YearlyFeed>;
-    readonly indexEntries: $SingleLinkAccessor<IndexEntry>;
+    readonly indexEntry: $SingleLinkAccessor<IndexEntry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actNumber: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ByteSize'
+     *   display name: 'ChapterNumber'
      */
-    readonly byteSize: $PropType['integer'] | undefined;
+    readonly chapterNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +94,27 @@ export namespace StatuteAct {
     /**
      *   property status: active
      *
-     *   display name: 'Sha256'
+     *   display name: 'LongTitle'
      */
-    readonly sha256: $PropType['string'] | undefined;
+    readonly longTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +136,9 @@ export namespace StatuteAct {
     /**
      *   property status: active
      *
-     *   display name: 'XmlPath'
+     *   display name: 'XmlByteSize'
      */
-    readonly xmlPath: $PropType['string'] | undefined;
+    readonly xmlByteSize: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -152,8 +175,8 @@ export interface StatuteAct extends $ObjectTypeDefinition {
     strictProps: StatuteAct.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StatuteAct';
-    description: 'A single UK Public General Act (ukpga) identified by year and number, containing the full CLML text with amendments reflected.';
-    displayName: 'Public General Act';
+    description: 'A single UK Public General Act (ukpga) with its full CLML text, year, and chapter number.';
+    displayName: 'Statute Act';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,17 +184,19 @@ export interface StatuteAct extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      amendmentRelation: $ObjectMetadata.Link<AmendmentRelation, false>;
       amendmentRelations: $ObjectMetadata.Link<AmendmentRelation, true>;
-      catalogEntries: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      citationRelation: $ObjectMetadata.Link<CitationRelation, false>;
       citationRelations: $ObjectMetadata.Link<CitationRelation, true>;
-      feed: $ObjectMetadata.Link<YearlyFeed, false>;
-      indexEntries: $ObjectMetadata.Link<IndexEntry, false>;
+      indexEntry: $ObjectMetadata.Link<IndexEntry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,15 +205,15 @@ export interface StatuteAct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      actNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ByteSize'
+       *   display name: 'ChapterNumber'
        */
-      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      chapterNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,9 +247,27 @@ export interface StatuteAct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Sha256'
+       *   display name: 'LongTitle'
        */
-      sha256: $PropertyDef<'string', 'nullable', 'single'>;
+      longTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +289,9 @@ export interface StatuteAct extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'XmlPath'
+       *   display name: 'XmlByteSize'
        */
-      xmlPath: $PropertyDef<'string', 'nullable', 'single'>;
+      xmlByteSize: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

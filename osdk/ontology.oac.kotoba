@@ -6,61 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-uk.gov.legislation")
   (:iri-base "https://itonami.cloud/ns/uk-legislation-acts#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :uk-legislation-acts/StatuteAct
     (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/year :uk-legislation-acts/actNumber :uk-legislation-acts/shortTitle :uk-legislation-acts/xmlPath :uk-legislation-acts/byteSize :uk-legislation-acts/sha256])
-    (:invariant "Every StatuteAct must have a unique (year, actNumber) pair; no two Acts may share the same ukpga-YYYY-N identifier.")
-    (:meaning "Establishes the canonical identity of a UK Public General Act by year and number."))
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/year :uk-legislation-acts/chapterNumber :uk-legislation-acts/shortTitle :uk-legislation-acts/longTitle :uk-legislation-acts/xmlByteSize :uk-legislation-acts/sha256Digest])
+    (:invariant "Every StatuteAct must have a unique (year, chapterNumber) pair; no two Acts may share the same session year and chapter number.")
+    (:meaning "Guards the uniqueness and structural integrity of a StatuteAct's year-chapter identity."))
 
   (class :uk-legislation-acts/AmendmentRelation
     (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/amendingActId :uk-legislation-acts/amendedActId :uk-legislation-acts/amendmentType :uk-legislation-acts/footnoteRef :uk-legislation-acts/isConsequential])
-    (:invariant "AmendmentRelation.amendingActId and amendedActId must reference distinct StatuteAct objects; self-amendment is prohibited.")
-    (:meaning "Enforces the directional semantics of amendment edges — an Act amends another, never the reverse."))
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/amendingActId :uk-legislation-acts/amendedActId :uk-legislation-acts/amendmentSection :uk-legislation-acts/footnoteRef :uk-legislation-acts/isTextual])
+    (:invariant "An AmendmentRelation's amendingActId must differ from its amendedActId, and no cycle of amendments may exist within a single session year.")
+    (:meaning "Ensures amendment edges are always directional and non-circular."))
 
   (class :uk-legislation-acts/CitationRelation
     (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/citingActId :uk-legislation-acts/citedActId :uk-legislation-acts/citationUri :uk-legislation-acts/sectionRef :uk-legislation-acts/contextType])
-    (:invariant "No CitationRelation may exist for the same (citingActId, citedActId) pair that already exists as an AmendmentRelation.")
-    (:meaning "Guarantees that citation edges do not overlap with amendment edges, preserving the distinction between 'amends' and 'cites'."))
-
-  (class :uk-legislation-acts/YearlyFeed
-    (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
-    (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/year :uk-legislation-acts/actCount :uk-legislation-acts/xmlPath :uk-legislation-acts/sha256 :uk-legislation-acts/isComplete :uk-legislation-acts/lastFetched])
-    (:invariant "A YearlyFeed with isComplete=true must have actCount equal to the number of StatuteAct objects linked via containsAct for that year.")
-    (:meaning "Ensures that a YearlyFeed is only marked complete when all constituent Acts have been ingested."))
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/citingActId :uk-legislation-acts/citedActId :uk-legislation-acts/citationContext :uk-legislation-acts/citationUri])
+    (:invariant "A CitationRelation may not be created for a Citation element that resides within a Commentary Type=F footnote already classified as an Amend")
+    (:meaning "Prevents double-counting of amendment citations as plain citations."))
 
   (class :uk-legislation-acts/SourceCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/filePath :uk-legislation-acts/sha256 :uk-legislation-acts/fileType :uk-legislation-acts/storageBackend :uk-legislation-acts/isVerified])
-    (:invariant "Every StatuteAct and YearlyFeed must have exactly one SourceCatalogEntry; orphaned catalog entries without a corresponding object are flagge")
-    (:meaning "Maintains the integrity guarantee that every file in the dataset is tracked in the source catalog."))
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/filePath :uk-legislation-acts/sha256Digest :uk-legislation-acts/storageBackend :uk-legislation-acts/byteSize :uk-legislation-acts/catalogedAt])
+    (:invariant "A SourceCatalogEntry's sha256Digest must match the actual file content at the time of any read; stale digests must be flagged and refreshed")
+    (:meaning "Guarantees that source catalog digests remain authoritative."))
+
+  (class :uk-legislation-acts/YearlyFeed
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :uk-legislation-acts/entityId)
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/year :uk-legislation-acts/actCount :uk-legislation-acts/feedUrl :uk-legislation-acts/lastFetchedAt :uk-legislation-acts/fetchSucceeded])
+    (:invariant "For any year Y, the sum of actCount across all YearlyFeed records for Y must equal the count of StatuteAct records with that year.")
+    (:meaning "Ensures yearly feeds cover the full range of published Acts."))
 
   (class :uk-legislation-acts/IndexEntry
     (:extends [:kotoba/Resource])
-    (:implements [:uk-legislation-acts/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uk-legislation-acts/entityId)
-    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/actId :uk-legislation-acts/indexType :uk-legislation-acts/title :uk-legislation-acts/year :uk-legislation-acts/relationCount])
+    (:required [:uk-legislation-acts/entityId :uk-legislation-acts/actId :uk-legislation-acts/displayOrder :uk-legislation-acts/searchKeywords :uk-legislation-acts/isIndexed :uk-legislation-acts/indexedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An entry in the laws.edn or relations.edn index providing navigational metadata for consumer-facing queries."))
+    (:meaning "A consumer-facing index record linking an Act to its key metadata for navigation and discovery."))
 
   (relation :uk-legislation-acts/amendsAct
     (:from :uk-legislation-acts/StatuteAct)
     (:to :uk-legislation-acts/AmendmentRelation)
+    (:foreign-key :uk-legislation-acts/entityId))
+
+  (relation :uk-legislation-acts/amendsTarget
+    (:from :uk-legislation-acts/AmendmentRelation)
+    (:to :uk-legislation-acts/StatuteAct)
     (:foreign-key :uk-legislation-acts/entityId))
 
   (relation :uk-legislation-acts/citesAct
@@ -68,13 +81,8 @@
     (:to :uk-legislation-acts/CitationRelation)
     (:foreign-key :uk-legislation-acts/entityId))
 
-  (relation :uk-legislation-acts/containsAct
-    (:from :uk-legislation-acts/YearlyFeed)
-    (:to :uk-legislation-acts/StatuteAct)
-    (:foreign-key :uk-legislation-acts/entityId))
-
-  (relation :uk-legislation-acts/catalogsFile
-    (:from :uk-legislation-acts/SourceCatalogEntry)
+  (relation :uk-legislation-acts/citedByAct
+    (:from :uk-legislation-acts/CitationRelation)
     (:to :uk-legislation-acts/StatuteAct)
     (:foreign-key :uk-legislation-acts/entityId))
 
@@ -83,34 +91,46 @@
     (:to :uk-legislation-acts/StatuteAct)
     (:foreign-key :uk-legislation-acts/entityId))
 
+  (cross-relation :uk-legislation-acts/ukLegislationActsToRepositoryAnchor
+    (:from :uk-legislation-acts/StatuteAct)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :uk-legislation-acts/repositoryAnchorId))
+
+  (cross-relation :uk-legislation-acts/ukLegislationActsToCanonicalParent
+    (:from :uk-legislation-acts/StatuteAct)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :uk-legislation-acts/canonicalTargetId))
+
   (action :uk-legislation-acts/ingest-act-xml
     (:target :uk-legislation-acts/StatuteAct)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Parse a CLML XML file from raw/acts/ and create or update a StatuteAct object with extracted metadata and checksum."))
+    (:meaning "Parse a raw CLML XML file and create or update a StatuteAct object with extracted metadata."))
 
   (action :uk-legislation-acts/extract-amendment-edges
     (:target :uk-legislation-acts/AmendmentRelation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each amendment citation found."))
+    (:meaning "Scan Commentary Type=F footnotes in an Act's CLML and create AmendmentRelation objects for each textual amendment found."))
 
   (action :uk-legislation-acts/extract-citation-edges
     (:target :uk-legislation-acts/CitationRelation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Scan non-amendment Citation URIs in an Act's CLML and create CitationRelation objects for each citation found."))
+    (:meaning "Scan all Citation elements in an Act's CLML and create CitationRelation objects, excluding those already classified as amendments."))
 
   (action :uk-legislation-acts/verify-source-catalog
     (:target :uk-legislation-acts/SourceCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches."))
+    (:meaning "Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches."))
 
   (action :uk-legislation-acts/rebuild-yearly-index
     (:target :uk-legislation-acts/IndexEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Regenerate index entries in laws.edn or relations.edn from the current state of all StatuteAct objects."))
+    (:meaning "Regenerate IndexEntry records for a given session year from the current StatuteAct population."))
 
 )

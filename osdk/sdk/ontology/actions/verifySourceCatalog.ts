@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifySourceCatalog {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    byteSize: {
+      displayName: 'ByteSize';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogedAt: {
+      displayName: 'CatalogedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +59,26 @@ export namespace verifySourceCatalog {
       nullable: false;
       type: 'string';
     };
-    fileType: {
-      displayName: 'FileType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sha256: {
-      displayName: 'Sha256';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,7 +86,7 @@ export namespace verifySourceCatalog {
     storageBackend: {
       displayName: 'StorageBackend';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,15 @@ export namespace verifySourceCatalog {
   };
 
   /**
-   * Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches.
+   * Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches.
    */
   export interface Params {
+    readonly byteSize?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +123,15 @@ export namespace verifySourceCatalog {
 
     readonly filePath: ActionParam.PrimitiveType<'string'>;
 
-    readonly fileType: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sha256: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly storageBackend?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
+
+    readonly storageBackend: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace verifySourceCatalog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches.
+     * Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifySourceCatalog.Params,
@@ -132,29 +156,32 @@ export namespace verifySourceCatalog {
 }
 
 /**
- * Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches.
+ * Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [byteSize]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} filePath
- * @param {ActionParam.PrimitiveType<"string">} fileType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sha256
- * @param {ActionParam.PrimitiveType<"string">} [storageBackend]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sha256Digest
+ * @param {ActionParam.PrimitiveType<"string">} storageBackend
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifySourceCatalog extends ActionDefinition<verifySourceCatalog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifySourceCatalog';
-    description: 'Recompute SHA-256 checksums for all files and compare against the source catalog, flagging any mismatches.';
+    description: 'Recompute SHA-256 digests for all cataloged files and flag any entries whose digest no longer matches.';
     displayName: 'Verify Source Catalog';
     modifiedEntities: {
       SourceCatalogEntry: {
